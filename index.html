@@ -1,828 +1,564 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Caveat+Brush&display=swap">
+<title>Ingen | Technology, Evolved</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:"Segoe UI",Arial,sans-serif;background:#f7f9fc;color:#111827}
+.navbar{height:64px;background:rgba(255,255,255,.96);display:flex;align-items:center;padding:0 5%;border-bottom:1px solid #e5e7eb;position:sticky;top:env(safe-area-inset-top,0px);z-index:1000}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:600;color:#111827;margin-right:42px}
+.logo-box{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#2563eb,#06b6d4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px}
+.nav-links{display:flex;align-items:center;gap:28px;flex:1}
+.nav-links a{text-decoration:none;color:#374151;font-size:14px;transition:.2s}
+.nav-links a:hover{color:#2563eb}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-icon{cursor:pointer;font-size:20px}
+.account{width:36px;height:36px;border:1px solid #9ca3af;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer}
+.hero{position:relative;overflow:hidden;min-height:560px;padding:70px 7% 80px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:radial-gradient(circle at 78% 25%,rgba(125,211,252,.35),transparent 38%),radial-gradient(circle at 15% 85%,rgba(37,99,235,.55),transparent 40%),linear-gradient(135deg,#071533,#0f2f7a 40%,#2563eb 78%,#7cc4f5)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 62% 70%,rgba(186,230,253,.55) 0 5px,transparent 6px),radial-gradient(circle at 70% 58%,rgba(186,230,253,.4) 0 8px,transparent 9px),radial-gradient(circle at 80% 78%,rgba(255,255,255,.35) 0 4px,transparent 5px),radial-gradient(circle at 88% 40%,rgba(186,230,253,.45) 0 7px,transparent 8px),radial-gradient(circle at 92% 66%,rgba(255,255,255,.3) 0 10px,transparent 11px),radial-gradient(circle at 55% 22%,rgba(186,230,253,.3) 0 6px,transparent 7px)}
+.hero-laptop{position:absolute;left:-30px;top:30px;width:560px;max-width:none;transform:rotate(-13deg);filter:drop-shadow(0 30px 50px rgba(2,6,23,.55));pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:640px}
+.hero h1{font-size:clamp(38px,5vw,60px);font-weight:500;letter-spacing:-1.5px;line-height:1.1;margin-bottom:18px;color:#fff}
+.hero p{font-size:18px;color:#dbeafe;margin-bottom:34px}
+.hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+.hero-btn{border:none;background:#fff;color:#0f172a;font-size:16px;font-weight:600;padding:15px 30px;border-radius:8px;cursor:pointer;transition:.2s;box-shadow:0 6px 20px rgba(2,6,23,.25)}
+.hero-btn:hover{background:#dbeafe;transform:translateY(-2px)}
+.device-strip{display:flex;justify-content:center;align-items:center;gap:clamp(40px,9vw,110px);padding:38px 5%;background:linear-gradient(90deg,#17418f,#2a64c0,#17418f)}
+.device-strip svg{width:48px;height:48px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.products{padding:65px 5%;background:#fff}
+.section-title{text-align:center;font-size:34px;font-weight:500;margin-bottom:12px}
+.section-subtitle{text-align:center;color:#6b7280;margin-bottom:45px}
+.card-grid{max-width:1250px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{min-height:330px;border-radius:20px;overflow:hidden;background:#f3f6fb;border:1px solid #e5e7eb;transition:.3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-7px);box-shadow:0 18px 40px rgba(15,23,42,.12)}
+.card-image{height:150px;display:flex;align-items:center;justify-content:center;font-size:65px;background:linear-gradient(135deg,#dbeafe,#e0e7ff,#cffafe)}
+.card:nth-child(2) .card-image{background:linear-gradient(135deg,#ede9fe,#dbeafe,#cffafe)}
+.card:nth-child(3) .card-image{background:linear-gradient(135deg,#dbeafe,#dcfce7,#fef3c7)}
+.card-content{padding:25px}
+.card h3{font-size:23px;margin-bottom:10px}
+.card p{color:#6b7280;line-height:1.6;margin-bottom:18px}
+.card a{color:#2563eb;text-decoration:none;font-weight:600}
+.feature-section{padding:80px 7%;background:#f1f5f9}
+.feature-container{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.feature-preview{min-height:330px;border-radius:22px;background:linear-gradient(135deg,#0f172a,#172554,#312e81);box-shadow:0 20px 50px rgba(15,23,42,.25);padding:25px;color:#fff}
+.desktop-window{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:15px;height:100%;padding:18px}
+.window-bar{display:flex;gap:7px;margin-bottom:30px}
+.dot{width:10px;height:10px;background:#cbd5e1;border-radius:50%}
+.feature-text h2{font-size:38px;font-weight:500;margin-bottom:20px}
+.feature-text p{color:#64748b;font-size:17px;line-height:1.7;margin-bottom:25px}
+.primary-button{display:inline-block;padding:13px 23px;background:#2563eb;color:#fff;text-decoration:none;border-radius:5px;transition:.2s}
+.primary-button:hover{background:#1d4ed8}
+.roadmap{padding:80px 6%;background:#fff;text-align:center}
+.timeline{max-width:1000px;margin:50px auto 0;display:grid;grid-template-columns:repeat(5,1fr)}
+.step{position:relative}
+.step::after{content:"";position:absolute;height:2px;background:#cbd5e1;width:100%;top:22px;left:50%;z-index:0}
+.step:last-child::after{display:none}
+.circle{position:relative;z-index:1;width:45px;height:45px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;margin:auto;font-weight:700}
+.step h4{margin-top:15px}
+.step p{color:#6b7280;font-size:13px;margin-top:6px}
+.founder{padding:70px 20px;text-align:center;background:linear-gradient(135deg,#0b1220,#111c35);color:#fff}
+.founder h2{font-size:35px;margin-bottom:10px}
+.founder p{color:#a8b3c7}
+.founder-name{margin-top:25px;font-size:18px;font-weight:700;letter-spacing:2px}
+footer{background:#f3f4f6;padding:40px 6%;color:#6b7280}
+.footer-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+footer h3{color:#111827;margin-bottom:15px}
+footer a{display:block;text-decoration:none;color:#6b7280;margin-bottom:9px;font-size:14px}
+footer a:hover{color:#2563eb}
+.copyright{max-width:1100px;margin:35px auto 0;padding-top:20px;border-top:1px solid #d1d5db;font-size:13px}
 
-  <!-- SEO -->
-  <title>Ingen OS | The Future Is Ingen</title> 
-    <link rel="icon" type="image/png" href="ingen-icon.png">
-  <a href="https://www.tiktok.com/@ingen_official_el" target="_blank">
-    Follow us on TikTok
-</a>
-  <meta name="description" content="Discover Ingen OS ,THE OFFICIAL HOME OF INGEN OS, fast, secure, beautiful and yours.">
-  <meta name="keywords" content="Ingen OS, Ingen, operating system, Ingen operating system, Elijah Isa">
-  <meta name="author" content="Elijah Isa">
-  <meta name="robots" content="index, follow">
+/* CHAT */
+.chat-toggle{position:fixed;right:25px;bottom:calc(25px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:none;background:#2563eb;color:#fff;font-size:25px;cursor:pointer;box-shadow:0 8px 25px rgba(37,99,235,.4);z-index:1900}
+.chat{position:fixed;right:25px;bottom:calc(25px + env(safe-area-inset-bottom,0px));width:350px;height:480px;max-height:calc(100% - 50px);background:#fff;color:#111827;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.3);z-index:2000;display:none;flex-direction:column;overflow:hidden}
+.chat.open{display:flex}
+.chat-head{background:#0f172a;color:#fff;padding:16px 18px;display:flex;align-items:center;justify-content:space-between}
+.chat-head h3{font-size:17px;font-weight:600}
+.chat-head small{display:block;color:#a5d8f3;font-size:12px;font-weight:400;margin-top:2px}
+.chat-head button{background:none;border:none;color:#fff;font-size:24px;cursor:pointer;line-height:1}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f7f9fc}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.msg.bot{background:#fff;border:1px solid #e5e7eb;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:#2563eb;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid #315b91;background:#fff;color:#315b91;border-radius:16px;padding:6px 12px;font-size:12px;cursor:pointer}
+.chat-input{display:flex;border-top:1px solid #e5e7eb;background:#fff}
+.chat-input input{flex:1;border:none;outline:none;padding:14px 16px;font-size:14px;background:#fff;color:#111827}
+.chat-input button{border:none;background:#2563eb;color:#fff;width:56px;font-size:18px;cursor:pointer}
+.chat-input button:disabled{background:#93c5fd;cursor:default}
 
-  <meta property="og:title" content="Ingen OS | The Future Is Ingen">
-  <meta property="og:description" content="The countdown to Ingen OS has begun.">
-  <meta property="og:type" content="website">
-
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: Inter, "Segoe UI", Arial, sans-serif;
-      background: #03050b;
-      color: #fff;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(0,140,255,.16), transparent 28%),
-        radial-gradient(circle at 80% 60%, rgba(0,220,255,.10), transparent 30%);
-      z-index: -2;
-    }
-
-    /* Animated background */
-    .grid {
-      position: fixed;
-      inset: 0;
-      z-index: -3;
-      opacity: .18;
-      background-image:
-        linear-gradient(rgba(0,170,255,.16) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,170,255,.16) 1px, transparent 1px);
-      background-size: 55px 55px;
-      mask-image: linear-gradient(to bottom, black, transparent 90%);
-      animation: gridMove 18s linear infinite;
-    }
-
-    @keyframes gridMove {
-      from { transform: translateY(0); }
-      to { transform: translateY(55px); }
-    }
-
-    .orb {
-      position: fixed;
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: .25;
-      background: #007bff;
-      z-index: -1;
-      animation: float 8s ease-in-out infinite;
-    }
-
-    .orb.one { top: 10%; left: -100px; }
-    .orb.two { right: -100px; top: 55%; background: #00e5ff; animation-delay: -3s; }
-
-    @keyframes float {
-      50% { transform: translate(50px, -40px) scale(1.15); }
-    }
-
-    /* Navigation */
-    nav {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 100;
-      padding: 18px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(3,5,11,.62);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      font-size: 20px;
-    }
-
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      border: 2px solid #00cfff;
-      box-shadow: 0 0 18px #008cff;
-      transform: rotate(45deg);
-      position: relative;
-    }
-
-    .brand-mark::after {
-      content: "";
-      position: absolute;
-      width: 16px;
-      height: 5px;
-      background: #fff;
-      border-radius: 10px;
-      top: 11px;
-      left: 6px;
-      transform: rotate(-45deg);
-      box-shadow: 0 0 12px #fff;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      color: #b7c4d8;
-      font-size: 14px;
-    }
-
-    .nav-links a:hover { color: #00d9ff; }
-
-    /* Hero */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 130px 20px 80px;
-    }
-
-    .hero-content { max-width: 1000px; }
-
-    .eyebrow {
-      color: #00d9ff;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      font-size: 12px;
-      margin-bottom: 20px;
-      animation: fadeUp 1s ease both;
-    }
-
-    .hero h1 {
-      font-size: clamp(64px, 12vw, 150px);
-      line-height: .9;
-      letter-spacing: -8px;
-      background: linear-gradient(120deg, #fff, #7ddfff 45%, #008cff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      text-shadow: 0 0 45px rgba(0,190,255,.18);
-      animation: fadeUp 1s .15s ease both;
-    }
-
-    .hero p {
-      max-width: 680px;
-      margin: 30px auto;
-      color: #aebbd0;
-      font-size: 20px;
-      animation: fadeUp 1s .3s ease both;
-    }
-
-    .buttons {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      animation: fadeUp 1s .45s ease both;
-    }
-
-    .btn {
-      border: 1px solid rgba(0,210,255,.5);
-      padding: 14px 25px;
-      border-radius: 999px;
-      font-weight: 700;
-      transition: .3s;
-      cursor: pointer;
-    }
-
-    .btn.primary {
-      background: linear-gradient(90deg, #0077ff, #00d9ff);
-      color: #00101b;
-      box-shadow: 0 0 30px rgba(0,180,255,.28);
-    }
-
-    .btn.secondary { background: rgba(255,255,255,.04); color: white; }
-
-    .btn:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 35px rgba(0,190,255,.25);
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Sections */
-    section {
-      padding: 110px 7%;
-      max-width: 1250px;
-      margin: auto;
-    }
-
-    .section-label {
-      color: #00d9ff;
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      font-size: 11px;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-
-    .section-title {
-      font-size: clamp(38px, 6vw, 70px);
-      text-align: center;
-      line-height: 1;
-      margin-bottom: 22px;
-    }
-
-    .section-text {
-      max-width: 750px;
-      margin: auto;
-      text-align: center;
-      color: #9eabc0;
-      font-size: 18px;
-    }
-
-    /* Countdown */
-    .launch {
-      max-width: 1100px;
-      padding: 70px 30px;
-      border: 1px solid rgba(0,210,255,.2);
-      border-radius: 35px;
-      background: linear-gradient(145deg, rgba(0,130,255,.12), rgba(255,255,255,.025));
-      box-shadow: inset 0 0 60px rgba(0,180,255,.05), 0 0 70px rgba(0,120,255,.08);
-    }
-
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-      margin-top: 45px;
-    }
-
-    .time-box {
-      padding: 30px 10px;
-      border-radius: 22px;
-      background: rgba(255,255,255,.045);
-      border: 1px solid rgba(255,255,255,.1);
-      backdrop-filter: blur(12px);
-    }
-
-    .time-box strong {
-      display: block;
-      font-size: clamp(38px, 7vw, 72px);
-      color: #fff;
-      text-shadow: 0 0 25px rgba(0,210,255,.6);
-    }
-
-    .time-box span {
-      color: #7e8da5;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 11px;
-    }
-
-    /* Features */
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 50px;
-    }
-
-    .card {
-      min-height: 230px;
-      padding: 30px;
-      border-radius: 24px;
-      background: rgba(255,255,255,.035);
-      border: 1px solid rgba(255,255,255,.09);
-      transition: .4s;
-      transform-style: preserve-3d;
-    }
-
-    .card:hover {
-      transform: translateY(-10px) perspective(800px) rotateX(2deg);
-      border-color: rgba(0,215,255,.55);
-      box-shadow: 0 20px 55px rgba(0,130,255,.14);
-    }
-
-    .icon {
-      font-size: 38px;
-      margin-bottom: 20px;
-      filter: drop-shadow(0 0 12px rgba(0,200,255,.55));
-    }
-
-    .card h3 { font-size: 22px; margin-bottom: 10px; }
-    .card p { color: #909db1; }
-
-    /* Desktop mockup */
-    .mockup {
-      margin-top: 55px;
-      border: 1px solid rgba(0,210,255,.25);
-      border-radius: 25px;
-      overflow: hidden;
-      background: #07101c;
-      box-shadow: 0 30px 100px rgba(0,80,180,.18);
-      transform: perspective(1200px) rotateX(3deg);
-      transition: .5s;
-    }
-
-    .mockup:hover { transform: perspective(1200px) rotateX(0deg) scale(1.01); }
-
-    .window-top {
-      height: 45px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 0 18px;
-      background: rgba(255,255,255,.05);
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #4b6179;
-    }
-
-    .desktop {
-      min-height: 450px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(0,170,255,.24), transparent 28%),
-        linear-gradient(135deg, #061226, #02050c);
-      position: relative;
-    }
-
-    .desktop-logo {
-      font-size: 90px;
-      font-weight: 900;
-      letter-spacing: -8px;
-      color: #fff;
-      text-shadow: 0 0 40px #008cff;
-    }
-
-    .taskbar {
-      position: absolute;
-      bottom: 15px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 12px;
-      padding: 10px 18px;
-      border-radius: 18px;
-      background: rgba(255,255,255,.08);
-      border: 1px solid rgba(255,255,255,.12);
-      backdrop-filter: blur(15px);
-    }
-
-    .task-icon {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      background: rgba(255,255,255,.08);
-    }
-
-    /* Roadmap */
-    .roadmap {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      margin-top: 50px;
-    }
-
-    .step {
-      padding: 22px 12px;
-      text-align: center;
-      border-top: 2px solid #008cff;
-      background: rgba(255,255,255,.035);
-      border-radius: 15px;
-    }
-
-    .step small { color: #00d9ff; }
-    .step h3 { margin-top: 7px; font-size: 15px; }
-
-    /* Founder */
-    .founder {
-      text-align: center;
-      padding: 70px 30px;
-      border-radius: 30px;
-      background: linear-gradient(145deg, rgba(0,135,255,.11), rgba(255,255,255,.025));
-      border: 1px solid rgba(255,255,255,.08);
-    }
-
-    .founder-name {
-      font-size: 40px;
-      font-weight: 800;
-      margin: 10px 0;
-    }
-
-    .founder p { color: #9eabc0; }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 50px 20px;
-      border-top: 1px solid rgba(255,255,255,.08);
-      color: #68778d;
-    }
-
-    footer strong { color: #fff; }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(35px);
-      transition: .8s ease;
-    }
-
-    .reveal.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 850px) {
-      .features { grid-template-columns: repeat(2, 1fr); }
-      .roadmap { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-    }
-
-    @media (max-width: 600px) {
-      .countdown { grid-template-columns: repeat(2, 1fr); }
-      .features { grid-template-columns: 1fr; }
-      section { padding: 80px 20px; }
-      .hero h1 { letter-spacing: -4px; }
-      .desktop { min-height: 320px; }
-      .desktop-logo { font-size: 60px; }
-    }
-  </style>
+.hero h1{font-family:"Caveat Brush","Segoe Print","Bradley Hand",cursive;font-weight:400;letter-spacing:0;font-size:clamp(50px,6.5vw,82px);line-height:1.05;transform:rotate(-2deg)}
+.hero p{font-family:"Caveat","Segoe Print","Bradley Hand",cursive;font-weight:500;font-size:28px;margin-bottom:30px}
+.hero-btn{font-family:"Caveat Brush","Segoe Print","Bradley Hand",cursive;font-weight:400;font-size:26px;padding:10px 32px;border-radius:12px 16px 12px 18px}
+.hero-actions .hero-btn:nth-child(2){transform:rotate(1.5deg)}
+.hero-actions .hero-btn:nth-child(1){transform:rotate(-1.5deg)}
+.hero-ask{display:flex;max-width:560px;margin:30px auto 0;background:#fff;border-radius:40px;overflow:hidden;box-shadow:0 8px 28px rgba(2,6,23,.3);border:2px solid rgba(255,255,255,.6)}
+.hero-ask input{flex:1;min-width:0;border:none;outline:none;padding:15px 22px;font-family:"Caveat","Segoe Print","Bradley Hand",cursive;font-size:24px;background:#fff;color:#0f172a}
+.hero-ask button{border:none;background:#2563eb;color:#fff;width:64px;font-size:20px;cursor:pointer;transition:.2s}
+.hero-ask button:hover{background:#1d4ed8}
+.sub-hero{position:relative;overflow:hidden;padding:60px 7% 70px;text-align:center;color:#fff;background:radial-gradient(circle at 80% 20%,rgba(125,211,252,.35),transparent 40%),linear-gradient(135deg,#071533,#0f2f7a 45%,#2563eb)}
+.sub-hero h1{font-family:"Caveat Brush","Segoe Print","Bradley Hand",cursive;font-weight:400;font-size:clamp(46px,6vw,74px);line-height:1.05;margin:18px 0 12px}
+.sub-hero p{font-family:"Caveat","Segoe Print","Bradley Hand",cursive;font-weight:500;font-size:26px;color:#dbeafe;max-width:680px;margin:0 auto}
+.back{border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;border-radius:20px;padding:8px 16px;cursor:pointer;font-size:14px}
+.back:hover{background:rgba(255,255,255,.25)}
+.sub-body{padding:60px 5% 70px;background:#fff}
+.use-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.use-card{background:#f3f6fb;border:1px solid #e5e7eb;border-radius:18px;padding:26px}
+.use-card .ico{font-size:34px;margin-bottom:12px}
+.use-card h3{font-size:20px;margin-bottom:8px}
+.use-card p{color:#6b7280;line-height:1.6;font-size:15px}
+.sub-note{max-width:1100px;margin:28px auto 0;color:#6b7280;font-size:14px;text-align:center}
+.sub-cta{max-width:700px;margin:50px auto 0;text-align:center}
+.sub-cta h2{font-size:30px;font-weight:500;margin-bottom:10px}
+.sub-cta p{color:#6b7280;margin-bottom:22px}
+.cta-row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.cta-btn{padding:13px 24px;border-radius:6px;border:1px solid #2563eb;background:#2563eb;color:#fff;font-size:15px;cursor:pointer;transition:.2s}
+.cta-btn:hover{background:#1d4ed8}
+.cta-btn.alt{background:transparent;color:#2563eb}
+.cta-btn.alt:hover{background:#eff6ff}
+.nav-right{position:relative}
+.account{background:#fff;color:#111827;font-weight:600;user-select:none}
+.account:hover{border-color:#2563eb}
+.acct-menu{position:absolute;right:0;top:48px;min-width:220px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 12px 34px rgba(15,23,42,.18);padding:14px;z-index:1100}
+.acct-menu[hidden]{display:none}
+.acct-menu b{display:block;font-size:15px;color:#111827}
+.acct-menu span{display:block;color:#6b7280;font-size:13px;margin:2px 0 12px;word-break:break-all}
+.acct-menu button{width:100%;padding:9px;border:1px solid #d1d5db;background:#fff;color:#111827;border-radius:8px;cursor:pointer;font-size:14px}
+.acct-menu button:hover{background:#f3f4f6}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:3000}
+.modal[hidden]{display:none}
+.modal-box{position:relative;background:#fff;color:#111827;width:100%;max-width:400px;border-radius:18px;padding:28px 26px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.modal-x{position:absolute;right:14px;top:10px;border:none;background:none;font-size:26px;cursor:pointer;color:#6b7280}
+.tabs{display:flex;gap:6px;background:#f1f5f9;padding:5px;border-radius:12px;margin-bottom:20px}
+.tabs button{flex:1;border:none;background:transparent;padding:9px;border-radius:9px;cursor:pointer;font-size:14px;color:#334155}
+.tabs button.on{background:#fff;color:#111827;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.modal-box label{display:block;font-size:13px;color:#374151;margin-bottom:14px}
+.modal-box label.hide{display:none}
+.modal-box input{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;background:#fff;color:#111827}
+.modal-box input:focus{outline:2px solid #93c5fd;border-color:#2563eb}
+.auth-err{color:#b91c1c;font-size:13px;min-height:18px;margin-bottom:10px}
+.modal-box .cta-btn{width:100%;padding:12px}
+.modal-box .cta-btn:disabled{opacity:.6;cursor:default}
+footer a.social-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:26px;background:#111827;color:#fff;font-size:14px;font-weight:600;margin-bottom:0;transition:.2s}
+footer a.social-btn:hover{background:#2563eb;color:#fff;transform:translateY(-2px)}
+.feature-btns{display:flex;flex-wrap:wrap;gap:12px}
+.tt-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 23px;background:#111827;color:#fff;text-decoration:none;border-radius:5px;transition:.2s}
+.tt-btn:hover{background:#2563eb;transform:translateY(-2px)}
+.social-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media(max-width:850px){.nav-links{display:none}.logo{margin-right:auto}.hero{min-height:500px;padding:60px 20px}.hero h1{font-size:52px}.hero-laptop{width:420px;left:-110px;top:10px;opacity:.5}.card-grid,.feature-container,.timeline{grid-template-columns:1fr}.timeline{gap:30px}.step::after{display:none}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.navbar{padding:0 18px}.nav-right{gap:10px}.hero h1{font-size:44px}.device-strip svg{width:40px;height:40px}.footer-grid{grid-template-columns:1fr}.chat{right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:calc(100% - 20px)}.chat-toggle{right:15px;bottom:calc(15px + env(safe-area-inset-bottom,0px))}}
+</style>
 </head>
-
 <body>
-  <div class="grid"></div>
-  <div class="orb one"></div>
-  <div class="orb two"></div>
 
-  <nav>
-    <a href="#" class="brand">
-      <span class="brand-mark"></span>
-      INGEN
-    </a>
+<nav class="navbar">
+  <div class="logo"><div class="logo-box">I</div>Ingen</div>
+  <div class="nav-links">
+    <a href="#products">Ingen OS</a><a href="#ai">AI</a><a href="#developers">Developers</a><a href="#gaming">Gaming</a><a href="#labs">Ingen Labs</a><a href="#about">About</a><a href="#support">Support</a>
+  </div>
+  <div class="nav-right"><div class="nav-icon" onclick="focusSearch()">⌕</div><div class="account" id="accountBtn" role="button" tabindex="0" aria-label="Account" onclick="toggleAccount()" onkeydown="if(event.key==='Enter')toggleAccount()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#374151" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 5-6 8-6s7 2 8 6"/></svg></div>
+    <div class="acct-menu" id="acctMenu" hidden><b id="acctName"></b><span id="acctEmail"></span><button onclick="signOut()">Sign out</button></div></div>
+</nav>
 
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#features">Features</a>
-      <a href="#preview">Preview</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="#launch">Launch</a>
+<div id="home">
+<section class="hero">
+  <svg class="hero-laptop" viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22345c"/><stop offset="1" stop-color="#0b1220"/></linearGradient>
+      <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a6b"/><stop offset="1" stop-color="#2f84e8"/></linearGradient>
+      <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6e2f5"/><stop offset="1" stop-color="#7d92b8"/></linearGradient>
+      <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+    </defs>
+    <rect x="70" y="8" width="380" height="240" rx="16" fill="url(#lid)"/>
+    <rect x="84" y="22" width="352" height="212" rx="8" fill="url(#scr)"/>
+    <circle cx="380" cy="60" r="80" fill="#fff" opacity=".07"/>
+    <circle cx="130" cy="210" r="60" fill="#fff" opacity=".05"/>
+    <rect x="168" y="106" width="54" height="54" rx="14" fill="url(#lg)"/>
+    <text x="195" y="145" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="32" font-weight="800" fill="#fff">I</text>
+    <text x="236" y="147" font-family="Segoe UI,Arial,sans-serif" font-size="46" font-weight="600" fill="#fff">Ingen</text>
+    <path d="M28 256 H492 L510 288 Q512 304 494 304 H26 Q8 304 10 288 Z" fill="url(#base)"/>
+    <rect x="212" y="256" width="96" height="10" rx="5" fill="#6d82a8"/>
+  </svg>
+  <div class="hero-content">
+    <h1>Choose how you use Ingen</h1>
+    <p>Personal or business, Ingen is built around you.</p>
+    <div class="hero-actions">
+      <button class="hero-btn" onclick="goPage('personal')">Personal use</button>
+      <button class="hero-btn" onclick="goPage('business')">Business use</button>
     </div>
-  </nav>
-
-  <header class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">A new era of computing</div>
-      <h1>THE FUTURE<br>IS INGEN.</h1>
-      <p>
-        A next-generation operating system designed to be
-        <strong>smart, fast, beautiful and yours.</strong>
-      </p>
-
-      <div class="buttons">
-        <a class="btn primary" href="#launch">See the countdown</a>
-        <a class="btn secondary" href="#features">Discover Ingen</a>
-      </div>
+    <div class="hero-ask">
+      <input id="search" type="text" placeholder="Ask Ingen anything..." aria-label="Ask Ingen" onkeydown="if(event.key==='Enter')askIngen()">
+      <button onclick="askIngen()" aria-label="Send">➜</button>
     </div>
-  </header>
+  </div>
+</section>
 
-  <section id="launch" class="launch reveal">
-    <div class="section-label">The countdown has begun</div>
-    <h2 class="section-title">INGEN OS IS COMING</h2>
-    <p class="section-text">
-      The next generation of personal computing is getting closer.
-    </p>
-
-    <div class="countdown" id="countdown">
-      <div class="time-box"><strong id="days">00</strong><span>Days</span></div>
-      <div class="time-box"><strong id="hours">00</strong><span>Hours</span></div>
-      <div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div>
-      <div class="time-box"><strong id="seconds">00</strong><span>Seconds</span></div>
-    </div>
-  </section>
-
-  <section id="about" class="reveal">
-    <div class="section-label">What is Ingen?</div>
-    <h2 class="section-title">BUILT FOR WHAT'S NEXT.</h2>
-    <p class="section-text">
-      Ingen is an ambitious next-generation operating system focused on
-      speed, simplicity, security, AI-powered experiences, gaming,
-      productivity and personalization.
-    </p>
-  </section>
-
-  <section id="features" class="reveal">
-    <div class="section-label">Designed differently</div>
-    <h2 class="section-title">POWER WITHOUT COMPLEXITY.</h2>
-
-    <div class="features">
-      <article class="card">
-        <div class="icon">⚡</div>
-        <h3>Fast</h3>
-        <p>Designed around responsive performance and a smooth everyday experience.</p>
-      </article>
-
-      <article class="card">
-        <div class="icon">🤖</div>
-        <h3>Intelligent</h3>
-        <p>AI-powered experiences designed to help your computer work smarter.</p>
-      </article>
-
-      <article class="card">
-        <div class="icon">🎨</div>
-        <h3>Beautiful</h3>
-        <p>A modern interface built around clarity, fluidity and personalization.</p>
-      </article>
-
-      <article class="card">
-        <div class="icon">🔒</div>
-        <h3>Secure</h3>
-        <p>Security is designed into the experience from the foundation.</p>
-      </article>
-
-      <article class="card">
-        <div class="icon">🎮</div>
-        <h3>Gaming</h3>
-        <p>Built with an enjoyable gaming experience in mind.</p>
-      </article>
-
-      <article class="card">
-        <div class="icon">🌐</div>
-        <h3>Connected</h3>
-        <p>Bring your apps, files, devices and digital life together.</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="preview" class="reveal">
-    <div class="section-label">Experience the interface</div>
-    <h2 class="section-title">WELCOME TO INGEN.</h2>
-    <p class="section-text">
-      A concept preview of the Ingen desktop experience.
-    </p>
-
-    <div class="mockup">
-      <div class="window-top">
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-      </div>
-
-      <div class="desktop">
-        <div class="desktop-logo">Ingen</div>
-
-        <div class="taskbar">
-          <div class="task-icon">◉</div>
-          <div class="task-icon">⌕</div>
-          <div class="task-icon">▣</div>
-          <div class="task-icon">⚙</div>
-          <div class="task-icon">☁</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="roadmap" class="reveal">
-    <div class="section-label">The journey</div>
-    <h2 class="section-title">FROM IDEA TO REALITY.</h2>
-
-    <div class="roadmap">
-      <div class="step"><small>01</small><h3>IDEA</h3></div>
-      <div class="step"><small>02</small><h3>DESIGN</h3></div>
-      <div class="step"><small>03</small><h3>DEVELOPMENT</h3></div>
-      <div class="step"><small>04</small><h3>TESTING</h3></div>
-      <div class="step"><small>05</small><h3>LAUNCH</h3></div>
-    </div>
-  </section>
-
-  <section class="reveal">
-    <div class="founder">
-      <div class="section-label">The person behind Ingen</div>
-      <div class="founder-name">ELIJAH ISA</div>
-      <p>Founder & Creator of Ingen</p>
-      <br>
-      <p>
-        Building Ingen with a vision for a faster, smarter and more personal
-        future of computing.
-      </p>
-    </div>
-  </section>
-
-  <section class="reveal">
-    <div class="launch">
-      <div class="section-label">Are you ready?</div>
-      <h2 class="section-title">THE COUNTDOWN HAS BEGUN.</h2>
-      <p class="section-text">
-        Follow the journey and get ready for Ingen OS.
-      </p>
-
-      <div class="buttons" style="margin-top:35px;">
-        <a class="btn primary" href="#launch">Follow the launch</a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <strong>INGEN OS PLATFORM</strong>
-    <br>
-    SMART • FAST • YOURS
-    <br><br>
-    © 2026 Ingen. Created by Elijah Isa.
-  </footer>
-
-  <script>
-    /*
-      ==========================================
-      INGEN OS RELEASE DATE
-      ==========================================
-      CHANGE THIS DATE when you know the real
-      Ingen OS release date.
-
-      Current placeholder:
-      January 1, 2027 at midnight.
-    */
-    const releaseDate = new Date("January 1, 2032 00:00:00").getTime();
-
-    function updateCountdown() {
-      const now = Date.now();
-      const difference = releaseDate - now;
-
-      if (difference <= 0) {
-        document.getElementById("countdown").innerHTML = `
-          <div style="grid-column:1/-1; padding:40px;">
-            <strong style="font-size:clamp(35px,7vw,75px); color:#00d9ff;">
-              INGEN OS IS HERE.
-            </strong>
-          </div>
-        `;
-        return;
-      }
-
-      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((difference / (1000 * 60)) % 60);
-      const seconds = Math.floor((difference / 1000) % 60);
-
-      document.getElementById("days").textContent = String(days).padStart(2, "0");
-      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    // Scroll animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("show");
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-    // Subtle 3D movement on feature cards
-    document.querySelectorAll(".card").forEach(card => {
-      card.addEventListener("mousemove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        const rotateY = ((x / rect.width) - .5) * 8;
-        const rotateX = ((y / rect.height) - .5) * -8;
-
-        card.style.transform =
-          `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
-      });
-
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "";
-      });
-    });
-  </script>
-  <div class="image-box">
-  <img src="screenshot.png" alt="screenshot">
+<div class="device-strip" aria-hidden="true">
+  <svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg>
+  <svg viewBox="0 0 24 24"><rect x="7.5" y="2" width="9" height="20" rx="2.2"/><line x1="11" y1="19" x2="13" y2="19"/></svg>
+  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="12" y1="16" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg>
 </div>
-  <style>.image-box {
-  width: 400px;
-  height: 400px;
-  border-radius: 30px;
-  overflow: hidden;
+
+<section class="products" id="products">
+  <h2 class="section-title">Explore Ingen</h2>
+  <p class="section-subtitle" id="productsSub">Technology designed to work around you.</p>
+  <div class="card-grid">
+    <div class="card"><div class="card-image">💻</div><div class="card-content"><h3>Ingen OS</h3><p>A fast, beautiful and personal operating system designed for the next generation.</p><a href="#os">Explore Ingen OS →</a></div></div>
+    <div class="card" id="ai"><div class="card-image">✦</div><div class="card-content"><h3>Ingen AI</h3><p>Your intelligent assistant for learning, coding, creating and solving problems.</p><a href="#ai">Meet Ingen AI →</a></div></div>
+    <div class="card" id="gaming"><div class="card-image">🎮</div><div class="card-content"><h3>Ingen Gaming</h3><p>Gaming experiences, technology and performance brought together in one ecosystem.</p><a href="#gaming">Explore Gaming →</a></div></div>
+  </div>
+</section>
+
+<section class="feature-section" id="os">
+  <div class="feature-container">
+    <div class="feature-preview">
+      <div class="desktop-window">
+        <div class="window-bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+        <h2 style="font-size:32px;">Ingen OS</h2>
+        <p style="margin-top:15px;color:#cbd5e1;">The future of personal computing.</p>
+        <div style="margin-top:40px;height:70px;border-radius:15px;background:rgba(255,255,255,.08);display:flex;align-items:center;padding:15px;gap:15px;"><span>⌂</span><span>◉</span><span>▣</span><span>⚙</span></div>
+      </div>
+    </div>
+    <div class="feature-text">
+      <h2>Meet Ingen OS.</h2>
+      <p>A new generation of computing focused on speed, simplicity, creativity and you.</p>
+      <div class="feature-btns">
+        <a href="#roadmap" class="primary-button">Discover Ingen OS</a>
+        <a class="tt-btn" href="https://www.tiktok.com/@ingen_official_el" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.4 1.7 3.9 4 4.1v3c-1.4.1-2.7-.4-4-1.2v6.3c0 4-3.3 6.3-6.5 5.6-2.8-.6-4.6-3.2-4-6 .6-2.7 3.1-4.4 5.8-4v3.2c-1.4-.4-2.8.6-3 2-.1 1.4 1 2.5 2.3 2.5 1.3 0 2.4-1 2.4-2.5V3z"/></svg>Follow us on TikTok</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="labs">
+  <h2 class="section-title">Ingen Labs</h2>
+  <p class="section-subtitle">The future starts here.</p>
+  <div class="card-grid">
+    <div class="card" id="developers"><div class="card-image">&lt;/&gt;</div><div class="card-content"><h3>Ingen Developer</h3><p>Build apps, websites and software with Ingen’s developer tools.</p><a href="#">Start building →</a></div></div>
+    <div class="card"><div class="card-image">🧠</div><div class="card-content"><h3>Future AI</h3><p>Explore new ideas in artificial intelligence, automation and intelligent software.</p><a href="#">Explore AI →</a></div></div>
+    <div class="card"><div class="card-image">🚀</div><div class="card-content"><h3>Future Tech</h3><p>Experimental technology and ideas being developed inside Ingen Labs.</p><a href="#">Explore the future →</a></div></div>
+  </div>
+</section>
+
+<section class="roadmap" id="roadmap">
+  <h2 class="section-title">The Ingen journey</h2>
+  <p class="section-subtitle">From an idea to the future of technology.</p>
+  <div class="timeline">
+    <div class="step"><div class="circle">1</div><h4>IDEA</h4><p>The beginning</p></div>
+    <div class="step"><div class="circle">2</div><h4>DESIGN</h4><p>Building the vision</p></div>
+    <div class="step"><div class="circle">3</div><h4>DEVELOPMENT</h4><p>Making it real</p></div>
+    <div class="step"><div class="circle">4</div><h4>TESTING</h4><p>Making it better</p></div>
+    <div class="step"><div class="circle">5</div><h4>LAUNCH</h4><p>The future begins</p></div>
+  </div>
+</section>
+
+<section class="founder" id="about">
+  <h2>Built for the future.</h2>
+  <p>Ingen is an independent technology project focused on creating a smarter and more personal digital experience.</p>
+  <div class="founder-name">ELIJAH ISA</div>
+  <p style="margin-top:8px;">Founder &amp; Creator of Ingen</p>
+</section>
+
+</div>
+
+<div id="page-personal" class="subpage" hidden>
+  <section class="sub-hero">
+    <button class="back" onclick="goHome()">← Back to Ingen</button>
+    <h1>Ingen for personal use</h1>
+    <p>Everyday technology that works around you.</p>
+  </section>
+  <section class="sub-body">
+    <div class="use-grid">
+      <div class="use-card"><div class="ico">💻</div><h3>Everyday computing</h3><p>Ingen OS is being designed to be fast, simple and personal, so the things you do every day feel effortless.</p></div>
+      <div class="use-card"><div class="ico">👨‍💻</div><h3>Develop your coding skills</h3><p>Ingen can help you develop your coding skills, with the AI assistant there to guide you as you learn.</p></div>
+      <div class="use-card"><div class="ico">✦</div><h3>Learn, create and solve</h3><p>Ask Ingen AI for help with studying, writing, coding or working through an idea.</p></div>
+      <div class="use-card"><div class="ico">🎮</div><h3>Play</h3><p>Ingen Gaming brings gaming experiences, technology and performance together in one ecosystem.</p></div>
+      <div class="use-card"><div class="ico">🛠️</div><h3>Build your own</h3><p>Use Ingen Developer tools to make your own apps, websites and software.</p></div>
+    </div>
+    <p class="sub-note">Ingen is still being built, so features and release details haven’t been announced yet.</p>
+    <div class="sub-cta">
+      <h2>Curious about something?</h2>
+      <p>Ask Ingen Assistant anything about how Ingen could fit into your life.</p>
+      <div class="cta-row">
+        <button class="cta-btn" onclick="send('How can I use Ingen for personal use?')">Ask Ingen about this</button>
+        <button class="cta-btn alt" onclick="goPage('business')">See business use →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="page-business" class="subpage" hidden>
+  <section class="sub-hero">
+    <button class="back" onclick="goHome()">← Back to Ingen</button>
+    <h1>Ingen for business</h1>
+    <p>Ingen Labs, an AI assistant and a compiler, all in one place for your team.</p>
+  </section>
+  <section class="sub-body">
+    <div class="use-grid">
+      <div class="use-card"><div class="ico">🌐</div><h3>72+ languages in Ingen Labs</h3><p>Ingen Labs supports 72+ programming languages, so your team can work in whichever one fits the job.</p></div>
+      <div class="use-card"><div class="ico">✦</div><h3>Built-in AI assistant</h3><p>Ask the AI assistant questions, get code explained and help your team move faster.</p></div>
+      <div class="use-card"><div class="ico">⌨️</div><h3>Compiler for writing code</h3><p>Write and run code right inside Ingen Labs with its built-in compiler.</p></div>
+      <div class="use-card"><div class="ico">🎓</div><h3>Learn every language</h3><p>Ingen Labs teaches all 72+ languages, so your team can pick up any of them without leaving Ingen.</p></div>
+      <div class="use-card"><div class="ico">⚡</div><h3>Fast, simple computing</h3><p>Ingen OS focuses on speed and simplicity, so teams spend less time fighting their tools.</p></div>
+      <div class="use-card"><div class="ico">🧩</div><h3>Custom tools</h3><p>Ingen Developer tools let you build apps, websites and software shaped around how your business works.</p></div>
+    </div>
+    <p class="sub-note">Pricing and release details haven’t been announced yet.</p>
+    <div class="sub-cta">
+      <h2>Curious about something?</h2>
+      <p>Ask Ingen Assistant anything about how Ingen could fit into your life.</p>
+      <div class="cta-row">
+        <button class="cta-btn" onclick="send('How can I use Ingen for business?')">Ask Ingen about this</button>
+        <button class="cta-btn alt" onclick="goPage('personal')">See personal use →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer id="support">
+  <div class="footer-grid">
+    <div><h3>Ingen</h3><p>Technology, evolved.</p><div class="social-row"><a class="social-btn" href="https://www.tiktok.com/@ingen_official_el" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.4 1.7 3.9 4 4.1v3c-1.4.1-2.7-.4-4-1.2v6.3c0 4-3.3 6.3-6.5 5.6-2.8-.6-4.6-3.2-4-6 .6-2.7 3.1-4.4 5.8-4v3.2c-1.4-.4-2.8.6-3 2-.1 1.4 1 2.5 2.3 2.5 1.3 0 2.4-1 2.4-2.5V3z"/></svg>Follow us on TikTok</a><a class="social-btn" href="https://x.com/ingen_officialX" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Follow us on X</a></div></div>
+    <div><h3>Explore</h3><a href="#os">Ingen OS</a><a href="#ai">Ingen AI</a><a href="#gaming">Gaming</a><a href="#labs">Ingen Labs</a></div>
+    <div><h3>Develop</h3><a href="#developers">Developer</a><a href="#">Documentation</a><a href="#">Ingen Labs</a></div>
+    <div><h3>Company</h3><a href="#about">About Ingen</a><a href="#">Contact</a><a href="#">Support</a></div>
+  </div>
+  <div class="copyright">© 2026 Ingen. Founded and created by Elijah Isa.</div>
+</footer>
+
+<div class="modal" id="authModal" hidden onclick="if(event.target===this)closeAuth()">
+  <div class="modal-box" role="dialog" aria-label="Account">
+    <button class="modal-x" onclick="closeAuth()" aria-label="Close">×</button>
+    <div class="tabs"><button id="tabIn" class="on" onclick="setTab('in')">Sign in</button><button id="tabUp" onclick="setTab('up')">Create account</button></div>
+    <form id="authForm" onsubmit="submitAuth(event)">
+      <label id="nameRow" class="hide">Name<input id="aName" type="text" autocomplete="name" maxlength="60"></label>
+      <label>Email<input id="aEmail" type="email" autocomplete="email" required></label>
+      <label>Password<input id="aPass" type="password" autocomplete="current-password" minlength="8" required></label>
+      <div class="auth-err" id="authErr" role="alert"></div>
+      <button class="cta-btn" id="authBtn" type="submit">Sign in</button>
+    </form>
+  </div>
+</div>
+
+<!-- CHAT -->
+<button class="chat-toggle" id="toggle" onclick="openChat()" aria-label="Open chat">✦</button>
+<div class="chat" id="chat" role="dialog" aria-label="Ingen Assistant">
+  <div class="chat-head">
+    <h3>Ingen Assistant<small>Ask me about Ingen</small></h3>
+    <button onclick="closeChat()" aria-label="Close chat">×</button>
+  </div>
+  <div class="msgs" id="msgs"></div>
+  <div class="chat-input">
+    <input id="chatInput" type="text" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendFromBox()">
+    <button id="sendBtn" onclick="sendFromBox()" aria-label="Send">➜</button>
+  </div>
+</div>
+
+<script>
+/* ===== Chat settings (what the assistant knows lives in api/chat.js) ===== */
+var GREETING = "Hi! I’m Ingen Assistant. What would you like to know?";
+var SUGGESTIONS = ["What is Ingen OS?", "What can Ingen AI do?", "Who created Ingen?"];
+/* ================================================================= */
+
+var chatHistory = [], busy = false;
+var msgsEl = document.getElementById("msgs");
+
+function addMsg(text, who) {
+  var d = document.createElement("div");
+  d.className = "msg " + who;
+  d.textContent = text;
+  msgsEl.appendChild(d);
+  msgsEl.scrollTop = msgsEl.scrollHeight;
+  return d;
 }
 
-.image-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  margin: 0 auto;
-}
-  </style>
-  <a href="https://www.tiktok.com/@ingen_official_el" 
-   target="_blank" 
-   class="tiktok-button">
-    
-    <span>♪</span>
-    Follow Ingen on TikTok 
-    
-    <style>.tiktok-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-
-    padding: 14px 25px;
-
-    background: #000;
-    color: white;
-
-    text-decoration: none;
-
-    border: 1px solid #333;
-    border-radius: 10px;
-
-    font-size: 16px;
-    font-weight: bold;
-
-    cursor: pointer;
-
-    transition: 0.3s;
+function initChat() {
+  if (msgsEl.children.length) return;
+  addMsg(GREETING, "bot");
+  var c = document.createElement("div");
+  c.className = "chips";
+  SUGGESTIONS.forEach(function (s) {
+    var b = document.createElement("button");
+    b.textContent = s;
+    b.onclick = function () { c.remove(); send(s); };
+    c.appendChild(b);
+  });
+  msgsEl.appendChild(c);
 }
 
-.tiktok-button:hover {
-    transform: scale(1.05);
-
-    background: #111;
-
-    box-shadow: 
-        0 0 10px #00f2ea,
-        0 0 20px #ff0050;
+function openChat() {
+  document.getElementById("chat").classList.add("open");
+  document.getElementById("toggle").style.display = "none";
+  initChat();
+  setTimeout(function () { document.getElementById("chatInput").focus(); }, 50);
+}
+function closeChat() {
+  document.getElementById("chat").classList.remove("open");
+  document.getElementById("toggle").style.display = "block";
 }
 
-.tiktok-button span {
-    font-size: 22px;
-}</style>
-    <a href="https://x.com/ingen_officialX" 
-   target="_blank" 
-   class="x-button">
-
-    <span>𝕏</span>
-    Follow Ingen on X
-      <style>.x-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-
-    padding: 14px 25px;
-
-    background: #000;
-    color: white;
-
-    text-decoration: none;
-
-    border: 1px solid #333;
-    border-radius: 10px;
-
-    font-size: 16px;
-    font-weight: bold;
-
-    cursor: pointer;
-
-    transition: 0.3s;
+function sendFromBox() {
+  var i = document.getElementById("chatInput");
+  var t = i.value.trim();
+  if (t) { i.value = ""; send(t); }
 }
 
-.x-button:hover {
-    transform: scale(1.05);
-
-    background: #111;
-
-    box-shadow:
-        0 0 10px #00aeef,
-        0 0 20px #00aeef;
+async function send(text) {
+  if (busy) return;
+  openChat();
+  var chips = msgsEl.querySelector(".chips");
+  if (chips) chips.remove();
+  addMsg(text, "user");
+  chatHistory.push({ role: "user", content: text });
+  busy = true;
+  document.getElementById("sendBtn").disabled = true;
+  var bubble = addMsg("…", "bot");
+  try {
+    var msgs = chatHistory.slice(-11);
+    var r = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: msgs })
+    });
+    if (r.status === 429) throw { code: "rate_limited" };
+    if (!r.ok) throw { code: "unavailable" };
+    var data = await r.json();
+    var answer = data.reply || "Sorry, I couldn’t come up with an answer.";
+    bubble.textContent = answer;
+    chatHistory.push({ role: "assistant", content: answer });
+  } catch (e) {
+    chatHistory.pop();
+    var c = e && e.code;
+    bubble.textContent = c === "not_granted" ? "I need permission to answer. Please allow it and try again."
+      : c === "rate_limited" ? "I’m getting a lot of questions right now. Please try again in a moment."
+      : "Sorry, the assistant isn’t available right now. Please try again later.";
+  }
+  busy = false;
+  document.getElementById("sendBtn").disabled = false;
+  msgsEl.scrollTop = msgsEl.scrollHeight;
 }
 
-.x-button span {
-    font-size: 22px;
+function goPage(name) { location.hash = name; }
+function goHome() { location.hash = ""; }
+function route() {
+  var v = (location.hash || "").replace("#", "");
+  if (v !== "personal" && v !== "business") v = "home";
+  document.getElementById("home").hidden = v !== "home";
+  document.getElementById("page-personal").hidden = v !== "personal";
+  document.getElementById("page-business").hidden = v !== "business";
+  if (v !== "home") window.scrollTo(0, 0);
+}
+function focusSearch() { openChat(); }
+function askIngen() {
+  var i = document.getElementById("search"), q = i.value.trim();
+  if (!q) { i.placeholder = "Type a question first..."; i.focus(); return; }
+  i.value = "";
+  send(q);
+}
 
-}</style>
-</a> 
-</a>
-</a> 
-</a>
+document.querySelectorAll('a[href^="#"]').forEach(function (l) {
+  l.addEventListener("click", function (e) {
+    var h = this.getAttribute("href");
+    if (h.length > 1) {
+      var t = document.querySelector(h);
+      if (t) { e.preventDefault(); if (document.getElementById("home").hidden) { goHome(); setTimeout(function () { t.scrollIntoView({ behavior: "smooth" }); }, 60); } else { t.scrollIntoView({ behavior: "smooth" }); } }
+    }
+  });
+});
+/* ===== ACCOUNTS ===== */
+var ACCT_ICON = "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1-4 5-6 8-6s7 2 8 6\"/></svg>";
+var authUser = null, authMode = "in";
+var UNAVAILABLE = "Accounts aren’t available here yet. Finish the account setup in the README, then try again.";
+
+function authApi(action, data) {
+  return fetch("/api/auth", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(Object.assign({ action: action }, data || {}))
+  }).then(function (r) {
+    return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; });
+  });
+}
+function initials(n) {
+  var p = String(n || "?").trim().split(/\s+/);
+  return ((p[0] || "?").charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : "")).toUpperCase();
+}
+function renderAccount() {
+  var b = document.getElementById("accountBtn");
+  if (authUser) { b.textContent = initials(authUser.name || authUser.email); b.title = authUser.email; }
+  else { b.innerHTML = ACCT_ICON; b.title = "Sign in"; }
+}
+function toggleAccount() {
+  if (!authUser) { openAuth("in"); return; }
+  var m = document.getElementById("acctMenu");
+  document.getElementById("acctName").textContent = authUser.name;
+  document.getElementById("acctEmail").textContent = authUser.email;
+  m.hidden = !m.hidden;
+}
+function setTab(mode) {
+  authMode = mode;
+  document.getElementById("tabIn").classList.toggle("on", mode === "in");
+  document.getElementById("tabUp").classList.toggle("on", mode === "up");
+  document.getElementById("nameRow").classList.toggle("hide", mode === "in");
+  document.getElementById("aPass").autocomplete = mode === "in" ? "current-password" : "new-password";
+  document.getElementById("authBtn").textContent = mode === "in" ? "Sign in" : "Create account";
+  document.getElementById("authErr").textContent = "";
+}
+function openAuth(mode) {
+  setTab(mode);
+  document.getElementById("authModal").hidden = false;
+  setTimeout(function () { document.getElementById(mode === "up" ? "aName" : "aEmail").focus(); }, 50);
+}
+function closeAuth() { document.getElementById("authModal").hidden = true; }
+async function submitAuth(e) {
+  e.preventDefault();
+  var btn = document.getElementById("authBtn"), err = document.getElementById("authErr");
+  err.textContent = "";
+  btn.disabled = true;
+  try {
+    var j = await authApi(authMode === "up" ? "signup" : "login", {
+      name: document.getElementById("aName").value,
+      email: document.getElementById("aEmail").value,
+      password: document.getElementById("aPass").value
+    });
+    if (j.user) {
+      authUser = j.user;
+      document.getElementById("authForm").reset();
+      closeAuth();
+      renderAccount();
+    } else {
+      err.textContent = j.status === 404 ? UNAVAILABLE : (j.error || "Something went wrong. Please try again.");
+    }
+  } catch (x) {
+    err.textContent = UNAVAILABLE;
+  }
+  btn.disabled = false;
+}
+async function signOut() {
+  try { await authApi("logout"); } catch (x) {}
+  authUser = null;
+  document.getElementById("acctMenu").hidden = true;
+  renderAccount();
+}
+document.addEventListener("click", function (e) {
+  var m = document.getElementById("acctMenu");
+  if (!m.hidden && !e.target.closest(".nav-right")) m.hidden = true;
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") { closeAuth(); document.getElementById("acctMenu").hidden = true; }
+});
+renderAccount();
+fetch("/api/auth", { credentials: "same-origin" })
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (j) { if (j && j.user) { authUser = j.user; renderAccount(); } })
+  .catch(function () {});
+
+window.addEventListener("hashchange", route);
+route();
+</script>
 </body>
 </html>
